@@ -1,0 +1,15 @@
+# Changelog
+
+## 0.2.0
+
+First public version of CirrusDelta MCP.
+
+- Compare two billing periods by service and charge category, including credits and refunds.
+- Read a FOCUS-inspired CSV subset, AWS CUR, Azure MCA and flattened Google Cloud billing data.
+- Flag changes against a three-month daily average and project the next calendar month.
+- Run from a local Python environment or a read-only container using stdio.
+- Explore synthetic provider examples in an offline dashboard.
+
+### Known limits
+
+One file and cost basis per process. Monthly insights require four complete UTC calendar months. A report may contain missing or duplicated rows that the server cannot detect. No live provider or payment access is included.

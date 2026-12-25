@@ -1,0 +1,18 @@
+[project]
+name = "cirrusdelta-mcp"
+version = "0.2.0"
+license = "MIT"
+readme = "README.md"
+authors = [{name = "Yasin Koca"}]
+description = "Reconcile billing period changes from a local CSV over MCP"
+requires-python = ">=3.11"
+dependencies = ["mcp==1.30.0"]
+
+[dependency-groups]
+dev = ["pytest==9.0.3", "ruff==0.15.12"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 100

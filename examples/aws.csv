@@ -1,0 +1,6 @@
+bill/BillingPeriodStartDate,bill/BillingPeriodEndDate,lineItem/CurrencyCode,lineItem/ProductCode,lineItem/LineItemType,lineItem/UnblendedCost
+2026-01-01T00:00:00Z,2026-02-01T00:00:00Z,USD,AmazonEC2,Usage,310
+2026-02-01T00:00:00Z,2026-03-01T00:00:00Z,USD,AmazonEC2,Usage,280
+2026-03-01T00:00:00Z,2026-04-01T00:00:00Z,USD,AmazonEC2,Usage,310
+2026-04-01T00:00:00Z,2026-05-01T00:00:00Z,USD,AmazonEC2,Usage,460
+2026-04-01T00:00:00Z,2026-05-01T00:00:00Z,USD,AmazonEC2,Credit,-10

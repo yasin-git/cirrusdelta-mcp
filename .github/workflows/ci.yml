@@ -1,0 +1,37 @@
+name: Verify CirrusDelta
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.11", "3.12"]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install uv==0.13.16
+      - run: uv sync --locked --python ${{ matrix.python }}
+      - run: uv run --no-sync ruff check .
+      - run: uv run --no-sync ruff format --check .
+      - run: uv run --no-sync python -m pytest -q
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: docker build -t cirrusdelta:ci .
+      - run: |
+          docker run --rm --network none --read-only cirrusdelta:ci --demo > report.json
+          python -c "import json; assert json.load(open('report.json')) == json.load(open('demo.json'))"
+          docker run --rm --network none --read-only cirrusdelta:ci --source aws --csv examples/aws.csv --outlook USD 2026-04-01T00:00:00Z > trend.json
+          python -c "import json; assert json.load(open('trend.json'))['signal'] == 'increase'"

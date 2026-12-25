@@ -1,0 +1,49 @@
+{
+  "currency": "USD",
+  "before_start": "2026-09-01T00:00:00Z",
+  "after_start": "2026-10-01T00:00:00Z",
+  "before": "170.00",
+  "after": "265.00",
+  "delta": "95.00",
+  "increases": "115.00",
+  "decreases": "-20.00",
+  "drivers": [
+    {
+      "service": "Compute",
+      "category": "Usage",
+      "before": "120.00",
+      "after": "180.00",
+      "delta": "60.00",
+      "presence": "both"
+    },
+    {
+      "service": "Compute",
+      "category": "Credit",
+      "before": "-30.00",
+      "after": "0",
+      "delta": "30.00",
+      "presence": "before_only"
+    },
+    {
+      "service": "Networking",
+      "category": "Usage",
+      "before": "0",
+      "after": "25.00",
+      "delta": "25.00",
+      "presence": "after_only"
+    },
+    {
+      "service": "Storage",
+      "category": "Usage",
+      "before": "80.00",
+      "after": "60.00",
+      "delta": "-20.00",
+      "presence": "both"
+    }
+  ],
+  "omitted_count": 0,
+  "omitted_delta": "0",
+  "warnings": [
+    "Different period lengths. Totals are not normalized."
+  ]
+}

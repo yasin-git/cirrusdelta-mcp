@@ -1,0 +1,6 @@
+billingPeriodStartDate,billingPeriodEndDate,billingCurrency,ProductName,chargeType,costInBillingCurrency
+01/01/2026,01/31/2026,EUR,Virtual Machines,Usage,310
+02/01/2026,02/28/2026,EUR,Virtual Machines,Usage,280
+03/01/2026,03/31/2026,EUR,Virtual Machines,Usage,310
+04/01/2026,04/30/2026,EUR,Virtual Machines,Usage,320
+04/01/2026,04/30/2026,EUR,Virtual Machines,Refund,-20

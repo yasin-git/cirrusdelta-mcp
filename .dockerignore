@@ -1,0 +1,13 @@
+**
+!pyproject.toml
+!uv.lock
+!adapters.py
+!billing.py
+!insights.py
+!server.py
+!sample.csv
+!examples/
+examples/*
+!examples/aws.csv
+!examples/azure.csv
+!examples/gcp.csv

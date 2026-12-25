@@ -1,0 +1,6 @@
+invoice_month,currency,service,category,amount
+202601,USD,Compute Engine,regular,310
+202602,USD,Compute Engine,regular,280
+202603,USD,Compute Engine,regular,310
+202604,USD,Compute Engine,regular,300
+202604,USD,Compute Engine,Credit,-90
