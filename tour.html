@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CirrusDelta · Follow the $95 change</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0c1d31;color:#eff9ff;font:17px/1.55 system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:5vh 5vw}header{display:flex;justify-content:space-between;align-items:center}
+a,b{color:#71ead5}small{color:#aec3dc}h1{font-size:clamp(32px,5vw,52px);line-height:1.1;margin:38px 0 16px}
+article{background:#152c46;padding:22px;border:1px solid #314861;border-radius:20px;margin:22px 0}
+nav{display:flex;gap:10px;flex-wrap:wrap}button{font:inherit;border:1px solid #58748e;background:transparent;color:white;border-radius:20px;padding:6px 16px;cursor:pointer}
+button[aria-pressed=true]{background:#71ead5;color:#0c1d31;border-color:transparent}
+.row{display:grid;grid-template-columns: minmax(110px,1fr) 2fr 54px;align-items:center;gap:12px;margin:16px 0}
+.track{background:#0c1d31;border-radius:8px}i{display:block;height:14px;border-radius:8px;background:#ffbf67}i.down{background:#71ead5}
+strong{font-size:32px}footer{border-top:1px solid #425a75;padding-top:16px}code{color:#ffda99}p{color:#c9d9eb}
+</style>
+<main><header><b>△ CirrusDelta MCP</b><small>USD · Synthetic data</small></header>
+<h1>Where did the extra $95 go?</h1>
+<p>September cost $170. October cost $265. Explore what changed in the sample export.</p>
+<nav><button aria-pressed="true">All changes</button><button aria-pressed="false">Top two</button><button aria-pressed="false">Usage only</button></nav>
+<article aria-live="polite"><div id="rows"></div><footer id="summary"></footer></article>
+<p id="explain"></p><small>Try asking your agent</small><p id="ask"></p>
+<a href="https://github.com/yasin-git/cirrusdelta-mcp">View the source on GitHub →</a></main>
+<script>
+const items=[['Compute usage',60],['Compute credit',30],['Networking',25],['Storage',-20]];
+const buttons=[...document.querySelectorAll('button')];
+const notes=[
+'The export shows $115 of increases and $20 less in storage charges. The $30 credit appears only in September. Its absence explains part of the change, but the file cannot tell us why it disappeared.',
+'The two largest changes add up to $90. Networking and storage account for the remaining $5. CirrusDelta returns this net remainder even when results are limited.',
+'Usage rose by $65. The other $30 comes from the missing credit. This view filters the full comparison by charge category.'];
+const prompts=['Compare the two USD periods. Show each signed change and flag differences in period length.','Show the two largest changes and reconcile them with the total.','From all changes, sum usage and show credits separately.'];
+function select(n){
+buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===n)));
+const shown=n===1?items.slice(0,2):items.filter((_,i)=>n!==2||i!==1);
+const sum=shown.reduce((s,x)=>s+x[1],0);
+document.querySelector('#rows').innerHTML=shown.map(([name,v])=>'<div class="row">'+name+'<div class="track"><i class="'+(v<0?'down':'')+'" style="width:'+Math.abs(v)/60*100+'%"></i></div><b>'+(v>0?'+':'')+v+'</b></div>').join('');
+document.querySelector('#summary').innerHTML='<strong>+$'+sum+'</strong> shown · '+(95-sum)+' USD remaining';
+document.querySelector('#explain').textContent=notes[n];
+document.querySelector('#ask').textContent=prompts[n];
+}
+buttons.forEach((b,i)=>b.onclick=()=>select(i));select(0);
+</script></html>

@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from decimal import Decimal, localcontext
 from pathlib import Path
 
-from adapters import FORMATS, normalize
+from cirrusdelta_mcp.adapters import FORMATS, normalize
 
 ZERO = Decimal(0)
 

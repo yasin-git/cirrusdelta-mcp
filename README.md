@@ -2,7 +2,7 @@
 
 # CirrusDelta MCP
 
-**v0.2.0** · [Offline dashboard](demo.html) · [Sample exports](examples) · [Change log](CHANGELOG.md) · [Contribute](CONTRIBUTING.md) · [MIT](LICENSE)
+**v0.2.1** · [Offline dashboard](demo.html) · [Sample exports](examples) · [Change log](CHANGELOG.md) · [Contribute](CONTRIBUTING.md) · [MIT](LICENSE)
 
 Three read-only MCP tools turn one billing export into a period inventory, a signed cost comparison and a monthly spending outlook. All calculations run locally. You choose the input file when the server starts.
 
@@ -17,6 +17,14 @@ Compare two billing periods from a local CSV. The example answers “Why did the
 | **Total** | **170** | **265** | **+95** |
 
 The credit appears only in September. The export alone cannot tell us why. October also has an extra day. The report compares billed totals without normalising by day.
+
+## Explore the $95 change
+
+Open [tour.html](tour.html) from the extracted project to switch between all changes, the two largest drivers and usage alone. This offline walkthrough uses fixed synthetic numbers. Use the server for your own exports.
+
+## Run from the checkout
+
+After the first sync, `uv run --frozen cirrusdelta-mcp --demo` prints the synthetic report. Use `uv run --frozen cirrusdelta-mcp` for MCP over stdio.
 
 ## Try the synthetic example
 
@@ -93,7 +101,7 @@ Use the last command for stdio. For a private export, mount one file read-only w
 
 ## Default FOCUS-inspired CSV contract
 
-Use [sample.csv](sample.csv) as a template. This is a six-column subset inspired by [FOCUS 1.2 billing periods](https://focus.finops.org/docs/specification/v1-2/columns/cost-and-usage/billing-period-start/). It does not validate the entire standard or ingest raw provider exports automatically.
+Use [sample.csv](cirrusdelta_mcp/sample.csv) as a template. This is a six-column subset inspired by [FOCUS 1.2 billing periods](https://focus.finops.org/docs/specification/v1-2/columns/cost-and-usage/billing-period-start/). It does not validate the entire standard or ingest raw provider exports automatically.
 
 - UTF-8, comma-delimited, one header, at most one million data rows. Additional columns are ignored. Only load trusted, complete exports for one account scope.
 - BillingPeriodStart and BillingPeriodEnd require timestamps with offsets. End is exclusive. One end per start and currency. Compare chronological, non-overlapping periods.
@@ -102,3 +110,5 @@ Use [sample.csv](sample.csv) as a template. This is a six-column subset inspired
 - The server reads the file once and aggregates in memory. No arbitrary SQL, network listener, telemetry, cloud API, or write tools. It cannot verify export completeness, infer resource utilisation or guarantee future charges.
 
 The examples use synthetic data. See [handling sensitive reports](SECURITY.md) before using private exports.
+
+<!-- mcp-name: io.github.yasin-git/cirrusdelta-mcp -->

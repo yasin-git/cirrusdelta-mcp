@@ -2,8 +2,8 @@
 
 from decimal import localcontext
 
-from adapters import BASIS, next_month
-from billing import ZERO, instant, money, stamp
+from cirrusdelta_mcp.adapters import BASIS, next_month
+from cirrusdelta_mcp.billing import ZERO, instant, money, stamp
 
 
 def monthly(ledger, currency, last_closed, threshold_pct=25):

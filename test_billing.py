@@ -7,8 +7,8 @@ import pytest
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
-from billing import Ledger
-from server import SAMPLE
+from cirrusdelta_mcp.billing import Ledger
+from cirrusdelta_mcp.server import SAMPLE
 
 A, B = "2026-09-01T00:00:00Z", "2026-10-01T00:00:00Z"
 

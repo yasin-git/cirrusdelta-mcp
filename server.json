@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.yasin-git/cirrusdelta-mcp",
+  "title": "CirrusDelta",
+  "description": "Compare local cloud billing CSVs and estimate monthly costs without cloud credentials.",
+  "repository": {
+    "url": "https://github.com/yasin-git/cirrusdelta-mcp",
+    "source": "github"
+  },
+  "version": "0.2.1",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "cirrusdelta-mcp",
+      "version": "0.2.1",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

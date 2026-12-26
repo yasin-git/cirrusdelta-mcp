@@ -1,6 +1,6 @@
 [project]
 name = "cirrusdelta-mcp"
-version = "0.2.0"
+version = "0.2.1"
 license = "MIT"
 readme = "README.md"
 authors = [{name = "Yasin Koca"}]
@@ -16,3 +16,20 @@ pythonpath = ["."]
 
 [tool.ruff]
 line-length = 100
+
+[project.urls]
+Homepage = "https://github.com/yasin-git/cirrusdelta-mcp"
+Issues = "https://github.com/yasin-git/cirrusdelta-mcp/issues"
+
+[project.scripts]
+cirrusdelta-mcp = "cirrusdelta_mcp.server:main"
+
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build]
+only-include = ["cirrusdelta_mcp/__init__.py", "cirrusdelta_mcp/adapters.py", "cirrusdelta_mcp/billing.py", "cirrusdelta_mcp/insights.py", "cirrusdelta_mcp/server.py", "cirrusdelta_mcp/sample.csv"]
+
+[tool.hatch.build.targets.sdist]
+only-include = ["cirrusdelta_mcp/__init__.py", "cirrusdelta_mcp/adapters.py", "cirrusdelta_mcp/billing.py", "cirrusdelta_mcp/insights.py", "cirrusdelta_mcp/server.py", "cirrusdelta_mcp/sample.csv", "LICENSE", "pyproject.toml", "README.md"]

@@ -1,11 +1,11 @@
 **
 !pyproject.toml
 !uv.lock
-!adapters.py
-!billing.py
-!insights.py
 !server.py
-!sample.csv
+!cirrusdelta_mcp/
+cirrusdelta_mcp/*
+!cirrusdelta_mcp/*.py
+!cirrusdelta_mcp/sample.csv
 !examples/
 examples/*
 !examples/aws.csv

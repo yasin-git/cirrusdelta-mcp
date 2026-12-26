@@ -12,10 +12,14 @@ __pycache__/
 private/
 exports/
 *.csv
-!sample.csv
+!cirrusdelta_mcp/sample.csv
 !examples/aws.csv
 !examples/azure.csv
 !examples/gcp.csv
 *.parquet
 *.json
 !demo.json
+!server.json
+dist/
+build/
+*.egg-info/

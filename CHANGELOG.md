@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1
+
+- Add an installable Python package and a cirrusdelta-mcp console entry point.
+- Include the synthetic example and registry metadata for distribution.
+
 ## 0.2.0
 
 First public version of CirrusDelta MCP.

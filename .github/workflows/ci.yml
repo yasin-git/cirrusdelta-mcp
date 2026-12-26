@@ -22,6 +22,8 @@ jobs:
       - run: uv run --no-sync ruff check .
       - run: uv run --no-sync ruff format --check .
       - run: uv run --no-sync python -m pytest -q
+      - run: uv build
+      - run: uv run --no-sync cirrusdelta-mcp --demo
   container:
     runs-on: ubuntu-latest
     timeout-minutes: 12

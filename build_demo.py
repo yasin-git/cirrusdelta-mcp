@@ -2,8 +2,8 @@
 
 from decimal import Decimal
 from pathlib import Path
-from billing import Ledger
-from insights import monthly
+from cirrusdelta_mcp.billing import Ledger
+from cirrusdelta_mcp.insights import monthly
 
 ROOT = Path(__file__).resolve().parent
 

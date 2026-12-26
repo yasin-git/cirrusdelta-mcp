@@ -6,8 +6,8 @@ import pytest
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
-from billing import Ledger
-from insights import monthly
+from cirrusdelta_mcp.billing import Ledger
+from cirrusdelta_mcp.insights import monthly
 
 ROOT = Path(__file__).resolve().parent
 APRIL = "2026-04-01T00:00:00Z"
