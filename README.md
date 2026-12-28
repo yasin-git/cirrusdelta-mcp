@@ -4,7 +4,26 @@
 
 **v0.2.1** · [Offline dashboard](demo.html) · [Sample exports](examples) · [Change log](CHANGELOG.md) · [Contribute](CONTRIBUTING.md) · [MIT](LICENSE)
 
-Three read-only MCP tools turn one billing export into a period inventory, a signed cost comparison and a monthly spending outlook. All calculations run locally. You choose the input file when the server starts.
+[Try the live dashboard](https://yasin-git.github.io/cirrusdelta-mcp/) · [Open the same demo offline](site/index.html)
+
+Three read-only MCP tools turn one billing export into a period inventory, a signed cost comparison and a monthly spending outlook. The dashboard uses synthetic data only. The server reads one file at startup. The optional AWS exporter runs separately.
+
+## Savings review with an MCP client
+
+Choose the `savings_review` prompt in a client that supports MCP prompts. For the bundled example, set currency to USD, before to `2026-09-01T00:00:00Z` and after to `2026-10-01T00:00:00Z`. Review the prompt before sending. It includes up to 20 service and charge category changes, totals and period warnings. Your client's model generates the recommendations and may process this data remotely. There is no automatic model request.
+
+For example, compute usage charges grew by USD 60. Review utilisation and peak load before changing instance sizes. A hypothetical 10% reduction on USD 180 means USD 18 less, assuming everything else remains fixed. A missing credit is a separate billing question.
+
+## Optional AWS Cost Explorer export
+
+Use an existing AWS profile with `ce:GetCostAndUsage` and Cost Explorer enabled. [AWS API calls can incur charges](https://aws.amazon.com/aws-cost-management/aws-cost-explorer/pricing/). The following example requests up to 20 pages and writes a new private snapshot. Change the dates and path first. The destination directory must exist and support hard links.
+
+```sh
+uv run --extra aws cirrusdelta-aws --profile my-profile --start 2026-01-01 --end 2026-05-01 --output ../private/ce.csv --allow-paid-api
+uv run --frozen cirrusdelta-mcp --source ce --csv ../private/ce.csv --outlook USD 2026-04-01T00:00:00Z
+```
+
+The exporter requests monthly [UnblendedCost by service and record type](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_GetCostAndUsage.html) across the profile's visible scope. End is exclusive. Use completed calendar months only. Estimated periods, missing months and truncated responses are rejected. The default server and Docker demo never use AWS credentials.
 
 Compare two billing periods from a local CSV. The example answers “Why did the total go from USD 170 to USD 265?” without AWS credentials or a running cloud service.
 
@@ -90,6 +109,8 @@ Use one profile per process. Never add up these example accounts. Each profile h
 | [gcp](examples/gcp.csv) | Flattened CSV from the [standard billing export](https://docs.cloud.google.com/billing/docs/how-to/export-data-bigquery-tables/standard-usage). [Optional BigQuery SQL](gcp.sql) aggregates signed credits separately so multiple credits do not multiply costs. Replace table and months before use. Query execution may cost money. The server only reads the resulting CSV. |
 
 ## Docker
+
+Run the sample with `docker compose run --build --rm -T cirrusdelta`. To start the stdio server instead, run `docker compose run --rm -T cirrusdelta --source aws --csv examples/aws.csv` after building. The container uses a read-only filesystem with networking disabled.
 
 ```sh
 docker build -t cirrusdelta:local .

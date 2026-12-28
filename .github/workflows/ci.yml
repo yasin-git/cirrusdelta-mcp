@@ -33,6 +33,11 @@ jobs:
           persist-credentials: false
       - run: docker build -t cirrusdelta:ci .
       - run: |
+          docker compose config --quiet
+          docker tag cirrusdelta:ci cirrusdelta:local
+          docker compose run --rm -T cirrusdelta > compose.json
+          python -c "import json; assert json.load(open('compose.json')) == json.load(open('demo.json'))"
+      - run: |
           docker run --rm --network none --read-only cirrusdelta:ci --demo > report.json
           python -c "import json; assert json.load(open('report.json')) == json.load(open('demo.json'))"
           docker run --rm --network none --read-only cirrusdelta:ci --source aws --csv examples/aws.csv --outlook USD 2026-04-01T00:00:00Z > trend.json

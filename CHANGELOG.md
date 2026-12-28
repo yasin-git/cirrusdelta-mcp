@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Compare synthetic accounts and adjust alerts and spending scenarios in the browser.
+- Export AWS Cost Explorer data explicitly with the optional AWS dependency.
+- Request a savings review from a connected MCP client and run the demo with Docker Compose.
+
 ## 0.2.1
 
 - Add an installable Python package and a cirrusdelta-mcp console entry point.

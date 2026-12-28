@@ -1,0 +1,11 @@
+services:
+  cirrusdelta:
+    build: .
+    image: cirrusdelta:local
+    stdin_open: true
+    read_only: true
+    network_mode: none
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    command: ["--demo"]

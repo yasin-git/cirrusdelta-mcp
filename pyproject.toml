@@ -23,13 +23,17 @@ Issues = "https://github.com/yasin-git/cirrusdelta-mcp/issues"
 
 [project.scripts]
 cirrusdelta-mcp = "cirrusdelta_mcp.server:main"
+cirrusdelta-aws = "cirrusdelta_mcp.aws_export:main"
+
+[project.optional-dependencies]
+aws = ["boto3>=1.38,<2"]
 
 [build-system]
 requires = ["hatchling>=1.27,<2"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build]
-only-include = ["cirrusdelta_mcp/__init__.py", "cirrusdelta_mcp/adapters.py", "cirrusdelta_mcp/billing.py", "cirrusdelta_mcp/insights.py", "cirrusdelta_mcp/server.py", "cirrusdelta_mcp/sample.csv"]
+only-include = ["cirrusdelta_mcp/__init__.py", "cirrusdelta_mcp/adapters.py", "cirrusdelta_mcp/aws_export.py", "cirrusdelta_mcp/billing.py", "cirrusdelta_mcp/insights.py", "cirrusdelta_mcp/server.py", "cirrusdelta_mcp/sample.csv"]
 
 [tool.hatch.build.targets.sdist]
-only-include = ["cirrusdelta_mcp/__init__.py", "cirrusdelta_mcp/adapters.py", "cirrusdelta_mcp/billing.py", "cirrusdelta_mcp/insights.py", "cirrusdelta_mcp/server.py", "cirrusdelta_mcp/sample.csv", "LICENSE", "pyproject.toml", "README.md"]
+only-include = ["cirrusdelta_mcp/__init__.py", "cirrusdelta_mcp/adapters.py", "cirrusdelta_mcp/aws_export.py", "cirrusdelta_mcp/billing.py", "cirrusdelta_mcp/insights.py", "cirrusdelta_mcp/server.py", "cirrusdelta_mcp/sample.csv", "LICENSE", "pyproject.toml", "README.md"]

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CirrusDelta · Cloud cost explorer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f7;color:#142d43;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102641;color:white}header div,main{max-width:1060px;margin:auto;padding:20px 5%}header div,.line{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header b{font-size:21px}a{color:#72e3cb}h1{font-size:clamp(28px,4vw,44px);letter-spacing:-.045em;margin:10px 0}h2{font-size:19px;margin:0 0 14px}
+small,p{color:#526578}small{font-size:14px}nav{display:flex;gap:6px;flex-wrap:wrap;margin:20px 0}
+button{border:1px solid #bac9d3;color:#173853;border-radius:8px;background:white;cursor:pointer;padding:10px 15px;font:inherit}
+button[aria-pressed=true]{background:#143b57;color:white}section{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+article{padding:22px;background:white;border:1px solid #dae2ea;border-radius:16px;min-width:0}
+strong{display:block;font-size:clamp(24px,3vw,33px);letter-spacing:-.03em}aside{display:grid;grid-template-columns:1.3fr 1fr;gap:14px;margin:14px 0}
+#bars{height:208px;display:flex;gap:4%;align-items:end;text-align:center;font-size:13px}
+#bars div{width:16%}i{display:block;margin:5px 0;background:#a7bed3;border-radius:7px 7px 0 0}
+#bars div:nth-child(4) i{background:#007c72}#bars div:last-child i{border:2px dashed #007c72;background:#e7f8f4}
+#note{border-left:4px solid #007c72;padding-left:13px}input{width:100%;accent-color:#007c72}output{font-weight:700}
+@media(max-width:690px){section,aside{grid-template-columns:1fr}article{padding:16px}section article{display:flex;align-items:center;justify-content:space-between}#bars{gap:2%;font-size:12px}#bars div{width:18%}}
+</style>
+<header><div><b>△ CirrusDelta</b><a href="https://github.com/yasin-git/cirrusdelta-mcp">Get the MCP server ↗</a></div></header>
+<main><small>JAN – MAY 2026 · SYNTHETIC ACCOUNTS</small><h1>What changed in April?</h1>
+<nav aria-label="Example account"><button>AWS</button><button>Azure</button><button>Google Cloud</button></nav>
+<section aria-live="polite"><article>April total<strong id="total"></strong></article><article>vs. expected<strong id="pct"></strong></article><article>May estimate<strong id="next"></strong></article></section>
+<aside><article><h2>Monthly trend</h2><div id="bars"></div><small id="basis"></small></article>
+<article><h2>Change alert</h2><label for="threshold">Flag changes of at least <output id="thresholdLabel"></output></label><input type="range" id="threshold" min="5" max="75" step="5" value="25"><p id="note" aria-live="polite"></p><p id="breakdown"></p></article></aside>
+<article><h2>Try a lower usage bill</h2><label for="cut">Reduce April usage charges by <output id="cutLabel"></output>, keeping credits and refunds fixed.</label><input type="range" id="cut" min="0" max="50" value="10">
+<div class="line"><span id="what" aria-live="polite"></span><button id="reset">Reset scenario</button></div></article>
+<p>Each example uses a different billing basis. April's expected total uses the January–March daily rate × 30. The dashed May projection uses the February–April rate × 31. Scenarios illustrate arithmetic and do not establish achievable savings.</p>
+</main>
+<script>
+const data=[
+['USD','AWS CUR · Amazon EC2',460,10,'credit'],
+['EUR','Azure MCA · Virtual Machines',320,20,'refund'],
+['USD','Google Cloud · Compute Engine',300,90,'credit']];
+const el=id=>document.getElementById(id), tabs=[...document.querySelectorAll('nav button')];
+let index=0;
+function paint(){
+const [unit,name,usage,offset,kind]=data[index], actual=usage-offset, diff=(actual-300)/3, forecast=(590+actual)*31/89;
+const fmt=x=>unit+' '+x.toFixed(2), limit=Number(el('threshold').value), cut=Number(el('cut').value);
+tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+el('total').textContent=fmt(actual);el('pct').textContent=(diff>0?'+':'')+diff+'%';el('next').textContent=fmt(forecast);
+el('basis').textContent=name+' · '+unit;
+el('bars').innerHTML=[310,280,310,actual,forecast].map((v,i)=>'<div>'+Number(v.toFixed(2))+'<i style="height:'+v*0.33+'px"></i>'+['Jan','Feb','Mar','Apr','May'][i]+'</div>').join('');
+el('thresholdLabel').textContent=limit+'%';el('cutLabel').textContent=cut+'%';
+el('note').textContent=(Math.abs(diff)>=limit?'Alert · '+(diff>0?'increase':'decrease'):'Within threshold')+' compared with '+fmt(300)+' expected.';
+el('breakdown').textContent=fmt(usage)+' usage less '+fmt(offset)+' '+kind+'.';
+el('what').textContent='Scenario total '+fmt(actual-usage*cut/100)+' · Difference '+fmt(usage*cut/100);
+}
+tabs.forEach((b,i)=>b.onclick=()=>{index=i;paint()});
+el('cut').oninput=el('threshold').oninput=paint;
+el('reset').onclick=()=>{el('cut').value=10;el('threshold').value=25;paint()};paint();
+</script></html>

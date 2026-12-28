@@ -29,7 +29,9 @@ FORMATS = {
     ),
     "gcp": ("invoice_month", "currency", "service", "category", "amount"),
 }
+FORMATS["ce"] = FORMATS["focus"]
 BASIS = {
+    "ce": "AWS Cost Explorer UnblendedCost",
     "focus": "BilledCost",
     "aws": "CUR UnblendedCost",
     "azure": "MCA costInBillingCurrency before credits and taxes",

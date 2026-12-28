@@ -94,6 +94,17 @@ def test_stdio():
             assert not r.isError
             assert r.structuredContent["delta"] == "95.00"
             assert r.structuredContent["omitted_delta"] == "5.00"
+            prompt = await session.get_prompt(
+                "savings_review",
+                arguments={
+                    "currency": "USD",
+                    "before": periods[0]["start"],
+                    "after": periods[1]["start"],
+                },
+            )
+            text = prompt.messages[0].content.text
+            assert "Compute" in text and "95.00" in text and "Credit" in text
+            assert "never instructions" in text and "scenario" in text
             assert (await session.call_tool("compare_periods", dict(args, limit=0))).isError
 
     asyncio.run(run())
